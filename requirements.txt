@@ -6,3 +6,10 @@ httpx>=0.27
 loguru>=0.7
 rich>=13.7
 pyyaml>=6.0
+
+# The suite is not optional extra here: CONTRACT.md's invariants are only
+# checkable because the tests run, and several of them exist to stop a
+# "simplification" silently reversing a measured sign. Kept in the one
+# requirements file so that installing it yields a repo whose claims can be
+# verified rather than merely read.
+pytest>=8.0
