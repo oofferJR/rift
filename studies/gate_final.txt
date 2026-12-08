@@ -1,0 +1,78 @@
+  ...0.5% done [3s]
+  ...2% done [5s]
+  ...3% done [7s]
+
+does holding the arm longer rescue it? carry 3bps/day, arm 6.47bps/cycle
+gated_be = what one caught episode must net. always_be = same, standing armed 365 days. oracle_be = best fixed threshold with hindsight.
+   event   dwell  episodes   duty  arms  caught coverage carry churn gated_be always_be oracle_be relief
+0.5%/60m  1 hour      2483  3.31%   631     296   11.92%   221 4,083       15         3         9  0.18x
+0.5%/60m 6 hours      2483  5.47%   388     439   17.68%   365 2,510        7         3         5  0.41x
+0.5%/60m   1 day      2483  6.42%   137     392   15.79%   428   886        3         3         2  0.80x
+0.5%/60m  3 days      2483 10.42%    76     524   21.10%   694   492        2         3         2  1.19x
+0.5%/60m  1 week      2483 15.25%    49     717   28.88% 1,016   317        2         3         1  1.44x
+  2%/60m  1 hour        79  1.40%   254      11   13.92%    93 1,643      158        84        34  0.53x
+  2%/60m 6 hours        79  2.98%   185      16   20.25%   199 1,197       87        84        26  0.97x
+  2%/60m   1 day        79  7.12%   149      27   34.18%   474   964       53        84        26  1.58x
+  2%/60m  3 days        79 15.70%   115      35   44.30% 1,045   744       51        84        25  1.65x
+  2%/60m  1 week        79 23.52%    75      42   53.16% 1,566   485       49        84        27  1.73x
+  3%/60m  1 hour        29  1.11%   197       6   20.69%    74 1,275      225       230       130  1.02x
+  3%/60m 6 hours        29  2.16%   156       7   24.14%   144 1,009      165       230        60  1.40x
+  3%/60m   1 day        29  5.71%   118      10   34.48%   380   763      114       230        72  2.01x
+  3%/60m  3 days        29 11.06%    81      10   34.48%   736   524      126       230        85  1.82x
+  3%/60m  1 week        29 17.48%    56      11   37.93% 1,164   362      139       230       112  1.66x
+
+cheapest deployable schedule found
+   event  dwell  episodes  duty  arms  caught  coverage    carry  churn  gated_be  always_be  oracle_be  relief
+0.5%/60m 1 week      2483  0.15    49     717      0.29 1,015.67 317.03      1.86       2.68       1.48    1.44
+
+========================================================================================================================
+full report for the best dwell at the 2% event
+========================================================================================================================
+2026-12-06 23:06:39.966 -05:00 | INFO     | signal.gate:apply_veto:704 - hand veto inert -- the ledger has no entries yet
+
+deployment gate  episodes at 2% / 60min
+note 79 de-clustered episodes from 996 positive bars (min gap 12 bars)
+note carry 3bps/day armed, 6.47bps per arm cycle -- both arguments, neither measured from price history
+note warmup 2 bars, min dwell 2016 bars, hysteresis at 0.98x the arm quantile, bar inferred as 5min from the timestamps
+note hand veto INERT: ledger empty -- no level has been written down yet, so the veto is the identity
+                                   what each schedule costs, and what one caught episode has to pay                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ schedule                       ┃     duty ┃ funded days ┃ arms ┃ caught ┃ coverage ┃ carry bps ┃ cycle bps ┃ breakeven bps/episode ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ always armed                   │ 100.000% │     2,219.9 │    1 │     79 │   100.0% │     6,660 │         6 │                    84 │
+│ best fixed q=0.999 (hindsight) │   7.632% │       169.4 │   25 │     25 │    31.6% │       508 │       162 │                    27 │
+│ walk-forward threshold         │  23.521% │       522.1 │   75 │     42 │    53.2% │     1,566 │       485 │                    49 │
+│ walk-forward + hand veto       │  23.521% │       522.1 │   75 │     42 │    53.2% │     1,566 │       485 │                    49 │
+└────────────────────────────────┴──────────┴─────────────┴──────┴────────┴──────────┴───────────┴───────────┴───────────────────────┘
+ every fixed threshold, priced with hindsight (shape only, not deployable)  
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ arm q ┃    duty ┃ funded days ┃ arms ┃ caught ┃ coverage ┃ breakeven bps ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│   0.9 │ 68.012% │     1,509.8 │  207 │     70 │    88.6% │            84 │
+│  0.95 │ 53.893% │     1,196.4 │  168 │     60 │    75.9% │            78 │
+│  0.98 │ 34.977% │       776.5 │  111 │     55 │    69.6% │            55 │
+│  0.99 │ 23.818% │       528.7 │   75 │     48 │    60.8% │            43 │
+│ 0.995 │ 16.915% │       375.5 │   54 │     41 │    51.9% │            36 │
+│ 0.999 │  7.632% │       169.4 │   25 │     25 │    31.6% │            27 │
+└───────┴─────────┴─────────────┴──────┴────────┴──────────┴───────────────┘
+   what the 149 folds were armed at, and why   
+┏━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ arm q ┃ folds ┃ reason                      ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│   0.9 │    12 │ chosen on trailing window   │
+│  0.95 │    16 │ chosen on trailing window   │
+│  0.98 │    11 │ chosen on trailing window   │
+│  0.99 │     6 │ chosen on trailing window   │
+│  0.99 │    77 │ default (no usable history) │
+│ 0.995 │    13 │ chosen on trailing window   │
+│ 0.999 │    14 │ chosen on trailing window   │
+└───────┴───────┴─────────────────────────────┘
+relief gating makes one caught episode 1.73x CHEAPER to wait for than standing armed all year
+hindsight gap +22bps per episode, the cost of choosing the threshold forward instead of in hindsight
+
+FUND: breakeven is 49bps per caught episode against a 72bps hurdle, at 23.52% duty (522.1 of 2,220 days) catching 53.2% of episodes.
+
+  an episode worth $7,160 supports $1,465,735 parked gated vs $848,520 always armed
+  an episode worth $12,237 supports $2,505,056 parked gated vs $1,450,186 always armed
+
+elapsed 8s

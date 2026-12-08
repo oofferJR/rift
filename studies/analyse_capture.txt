@@ -1,0 +1,39 @@
+
+arm z3: 79 episodes measured at trades fidelity on 71 days, binance+bybit, vip tier
+attempts in window: total 1,570, median per episode 6; parked $699,522..$1,900,546
+window  n  mean_bps  median_bps   p10   p25   p75   p90    min    max  share_neg  mean_usd  total_usd
+ 60min 79      1.30        0.00 -0.63 -0.18  0.09  4.55  -5.29  24.37       0.48    158.75  12,541.34
+120min 79     28.53        1.54 -7.14 -1.11 28.43 69.91 -25.46 388.92       0.39  2,978.35 235,289.98
+
+arm raw: 79 episodes measured at trades fidelity on 71 days, binance+bybit, vip tier
+attempts in window: total 46,578, median per episode 58; parked $699,522..$1,900,546
+window  n  mean_bps  median_bps    p10    p25   p75    p90     min      max  share_neg  mean_usd    total_usd
+ 60min 79      0.96       -0.12 -23.19  -9.26  0.00   4.72  -69.22   288.45       0.59    304.22    24,033.50
+120min 79    132.48       -0.39 -75.21 -32.61 48.68 307.48 -135.52 3,997.84       0.52 13,673.12 1,080,176.50
+
+what the basis filter removed (79 episodes in both arms)
+  attempts   raw   46,578  ->  z3    1,570
+  total USD  raw   24,033  ->  z3   12,541
+  mean bps   raw     0.96  ->  z3     1.30
+
+by year (z3 arm, venue set held at binance+bybit throughout)
+       n  mean_bps  median_bps  mean_usd  attempts
+yr                                                
+2020   4     -0.40       -0.10    -33.98     11.00
+2021  34      1.50       -0.01    161.40     20.68
+2022  17     -0.86       -0.13    -65.24     17.71
+2023   7      0.12        0.00     12.62      3.00
+2024  10      6.50        0.09    784.82     43.40
+2025   2      0.76        0.76    144.55     31.50
+2026   5      0.14        0.00     14.61      0.80
+
+realized net of the gated schedule, using MEASURED capture (z3 arm)
+caught = measured capture of the episodes the schedule was armed for. net = caught - carry - churn. No hurdle and no assumed capture anywhere.
+  dwell  eps  measured  caught  caught_meas  caught_bps  missed_bps   carry   churn    cost  net_bps  mean_caught  mean_missed
+ 1 hour   79        79      11           11         0.9       101.9    93.4 1,643.4 1,736.8 -1,735.9          0.1          1.5
+6 hours   79        79      16           16        26.0        76.7   198.7 1,197.0 1,395.7 -1,369.7          1.6          1.2
+  1 day   79        79      27           27        23.2        79.6   474.3   964.0 1,438.3 -1,415.2          0.9          1.5
+ 3 days   79        79      35           35        53.6        49.2 1,045.4   744.0 1,789.5 -1,735.9          1.5          1.1
+ 1 week   79        79      42           42        34.9        67.8 1,566.4   485.2 2,051.7 -2,016.8          0.8          1.8
+
+always armed: captures every measured episode 102.7bps, pays 6,660 carry + 6 churn = net -6,563.5bps

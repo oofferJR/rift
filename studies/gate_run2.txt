@@ -1,0 +1,203 @@
+panel 658,081 bars / 2286 days | oos 639,334 rows, 149 folds, 40,938 positive bars
+
+================================================================================================================
+perp-hedge rail, average funding  carry 3.0bps/day, arm 6.47bps/cycle
+================================================================================================================
+2026-12-06 23:03:53.198 -05:00 | INFO     | signal.gate:apply_veto:693 - hand veto inert -- the ledger has no entries yet
+
+deployment gate  cascade_abs_60m_0.005
+note 2,483 de-clustered episodes from 40,938 positive bars (min gap 12 bars)
+note carry 3bps/day armed, 6.47bps per arm cycle -- both arguments, neither measured from price history
+note warmup 2 bars, min dwell 12 bars, hysteresis at 0.98x the arm quantile, bar inferred as 5min from the timestamps
+note hand veto INERT: ledger empty -- no level has been written down yet, so the veto is the identity
+                                   what each schedule costs, and what one caught episode has to pay                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ schedule                       ┃     duty ┃ funded days ┃ arms ┃ caught ┃ coverage ┃ carry bps ┃ cycle bps ┃ breakeven bps/episode ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ always armed                   │ 100.000% │     2,219.9 │    1 │  2,483 │   100.0% │     6,660 │         6 │                     3 │
+│ best fixed q=0.995 (hindsight) │   1.155% │        25.6 │  129 │    107 │     4.3% │        77 │       835 │                     9 │
+│ walk-forward threshold         │   3.316% │        73.6 │  631 │    296 │    11.9% │       221 │     4,083 │                    15 │
+│ walk-forward + hand veto       │   3.316% │        73.6 │  631 │    296 │    11.9% │       221 │     4,083 │                    15 │
+└────────────────────────────────┴──────────┴─────────────┴──────┴────────┴──────────┴───────────┴───────────┴───────────────────────┘
+  every fixed threshold, priced with hindsight (shape only, not deployable)  
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ arm q ┃    duty ┃ funded days ┃  arms ┃ caught ┃ coverage ┃ breakeven bps ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│   0.9 │ 12.045% │       267.4 │ 1,826 │    956 │    38.5% │            13 │
+│  0.95 │  6.369% │       141.4 │ 1,021 │    604 │    24.3% │            12 │
+│  0.98 │  2.967% │        65.9 │   418 │    304 │    12.2% │            10 │
+│  0.99 │  1.810% │        40.2 │   220 │    180 │     7.2% │             9 │
+│ 0.995 │  1.155% │        25.6 │   129 │    107 │     4.3% │             9 │
+│ 0.999 │  0.394% │         8.8 │    33 │     26 │     1.0% │             9 │
+└───────┴─────────┴─────────────┴───────┴────────┴──────────┴───────────────┘
+   what the 149 folds were armed at, and why   
+┏━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ arm q ┃ folds ┃ reason                      ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│   0.9 │    74 │ chosen on trailing window   │
+│  0.95 │    16 │ chosen on trailing window   │
+│  0.98 │    30 │ chosen on trailing window   │
+│  0.99 │     6 │ chosen on trailing window   │
+│  0.99 │    21 │ default (no usable history) │
+│ 0.999 │     2 │ chosen on trailing window   │
+└───────┴───────┴─────────────────────────────┘
+relief the gate makes one caught episode 0.2x cheaper to wait for than standing armed all year
+hindsight gap +6bps per episode, the cost of choosing the threshold forward instead of in hindsight
+
+FUND: breakeven is 15bps per caught episode against a 72bps hurdle, at 3.32% duty (73.6 of 2,220 days) catching 11.9% of episodes.
+
+[elapsed 1s]
+
+================================================================================================================
+perp-hedge rail, 5%/yr opportunity cost only  carry 1.37bps/day, arm 6.47bps/cycle
+================================================================================================================
+2026-12-06 23:03:53.697 -05:00 | INFO     | signal.gate:apply_veto:693 - hand veto inert -- the ledger has no entries yet
+
+deployment gate  cascade_abs_60m_0.005
+note 2,483 de-clustered episodes from 40,938 positive bars (min gap 12 bars)
+note carry 1.37bps/day armed, 6.47bps per arm cycle -- both arguments, neither measured from price history
+note warmup 2 bars, min dwell 12 bars, hysteresis at 0.98x the arm quantile, bar inferred as 5min from the timestamps
+note hand veto INERT: ledger empty -- no level has been written down yet, so the veto is the identity
+                                   what each schedule costs, and what one caught episode has to pay                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ schedule                       ┃     duty ┃ funded days ┃ arms ┃ caught ┃ coverage ┃ carry bps ┃ cycle bps ┃ breakeven bps/episode ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ always armed                   │ 100.000% │     2,219.9 │    1 │  2,483 │   100.0% │     3,041 │         6 │                     1 │
+│ best fixed q=0.995 (hindsight) │   1.155% │        25.6 │  129 │    107 │     4.3% │        35 │       835 │                     8 │
+│ walk-forward threshold         │   3.316% │        73.6 │  631 │    296 │    11.9% │       101 │     4,083 │                    14 │
+│ walk-forward + hand veto       │   3.316% │        73.6 │  631 │    296 │    11.9% │       101 │     4,083 │                    14 │
+└────────────────────────────────┴──────────┴─────────────┴──────┴────────┴──────────┴───────────┴───────────┴───────────────────────┘
+  every fixed threshold, priced with hindsight (shape only, not deployable)  
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ arm q ┃    duty ┃ funded days ┃  arms ┃ caught ┃ coverage ┃ breakeven bps ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│   0.9 │ 12.045% │       267.4 │ 1,826 │    956 │    38.5% │            13 │
+│  0.95 │  6.369% │       141.4 │ 1,021 │    604 │    24.3% │            11 │
+│  0.98 │  2.967% │        65.9 │   418 │    304 │    12.2% │             9 │
+│  0.99 │  1.810% │        40.2 │   220 │    180 │     7.2% │             8 │
+│ 0.995 │  1.155% │        25.6 │   129 │    107 │     4.3% │             8 │
+│ 0.999 │  0.394% │         8.8 │    33 │     26 │     1.0% │             9 │
+└───────┴─────────┴─────────────┴───────┴────────┴──────────┴───────────────┘
+   what the 149 folds were armed at, and why   
+┏━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ arm q ┃ folds ┃ reason                      ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│   0.9 │    74 │ chosen on trailing window   │
+│  0.95 │    16 │ chosen on trailing window   │
+│  0.98 │    30 │ chosen on trailing window   │
+│  0.99 │     6 │ chosen on trailing window   │
+│  0.99 │    21 │ default (no usable history) │
+│ 0.999 │     2 │ chosen on trailing window   │
+└───────┴───────┴─────────────────────────────┘
+relief the gate makes one caught episode 0.1x cheaper to wait for than standing armed all year
+hindsight gap +6bps per episode, the cost of choosing the threshold forward instead of in hindsight
+
+FUND: breakeven is 14bps per caught episode against a 72bps hurdle, at 3.32% duty (73.6 of 2,220 days) catching 11.9% of episodes.
+
+[elapsed 1s]
+
+================================================================================================================
+perp-hedge rail, stressed funding  carry 8.0bps/day, arm 6.47bps/cycle
+================================================================================================================
+2026-12-06 23:03:54.194 -05:00 | INFO     | signal.gate:apply_veto:693 - hand veto inert -- the ledger has no entries yet
+
+deployment gate  cascade_abs_60m_0.005
+note 2,483 de-clustered episodes from 40,938 positive bars (min gap 12 bars)
+note carry 8bps/day armed, 6.47bps per arm cycle -- both arguments, neither measured from price history
+note warmup 2 bars, min dwell 12 bars, hysteresis at 0.98x the arm quantile, bar inferred as 5min from the timestamps
+note hand veto INERT: ledger empty -- no level has been written down yet, so the veto is the identity
+                                  what each schedule costs, and what one caught episode has to pay                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ schedule                      ┃     duty ┃ funded days ┃ arms ┃ caught ┃ coverage ┃ carry bps ┃ cycle bps ┃ breakeven bps/episode ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ always armed                  │ 100.000% │     2,219.9 │    1 │  2,483 │   100.0% │    17,759 │         6 │                     7 │
+│ best fixed q=0.99 (hindsight) │   1.810% │        40.2 │  220 │    180 │     7.2% │       321 │     1,423 │                    10 │
+│ walk-forward threshold        │   3.316% │        73.6 │  631 │    296 │    11.9% │       589 │     4,083 │                    16 │
+│ walk-forward + hand veto      │   3.316% │        73.6 │  631 │    296 │    11.9% │       589 │     4,083 │                    16 │
+└───────────────────────────────┴──────────┴─────────────┴──────┴────────┴──────────┴───────────┴───────────┴───────────────────────┘
+  every fixed threshold, priced with hindsight (shape only, not deployable)  
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ arm q ┃    duty ┃ funded days ┃  arms ┃ caught ┃ coverage ┃ breakeven bps ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│   0.9 │ 12.045% │       267.4 │ 1,826 │    956 │    38.5% │            15 │
+│  0.95 │  6.369% │       141.4 │ 1,021 │    604 │    24.3% │            13 │
+│  0.98 │  2.967% │        65.9 │   418 │    304 │    12.2% │            11 │
+│  0.99 │  1.810% │        40.2 │   220 │    180 │     7.2% │            10 │
+│ 0.995 │  1.155% │        25.6 │   129 │    107 │     4.3% │            10 │
+│ 0.999 │  0.394% │         8.8 │    33 │     26 │     1.0% │            11 │
+└───────┴─────────┴─────────────┴───────┴────────┴──────────┴───────────────┘
+   what the 149 folds were armed at, and why   
+┏━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ arm q ┃ folds ┃ reason                      ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│   0.9 │    73 │ chosen on trailing window   │
+│  0.95 │    16 │ chosen on trailing window   │
+│  0.98 │    31 │ chosen on trailing window   │
+│  0.99 │     6 │ chosen on trailing window   │
+│  0.99 │    21 │ default (no usable history) │
+│ 0.999 │     2 │ chosen on trailing window   │
+└───────┴───────┴─────────────────────────────┘
+relief the gate makes one caught episode 0.5x cheaper to wait for than standing armed all year
+hindsight gap +6bps per episode, the cost of choosing the threshold forward instead of in hindsight
+
+FUND: breakeven is 16bps per caught episode against a 72bps hurdle, at 3.32% duty (73.6 of 2,220 days) catching 11.9% of episodes.
+
+[elapsed 2s]
+
+================================================================================================================
+on-chain BTC rail, average funding  carry 3.0bps/day, arm 55.29bps/cycle
+================================================================================================================
+2026-12-06 23:03:54.691 -05:00 | INFO     | signal.gate:apply_veto:693 - hand veto inert -- the ledger has no entries yet
+
+deployment gate  cascade_abs_60m_0.005
+note 2,483 de-clustered episodes from 40,938 positive bars (min gap 12 bars)
+note carry 3bps/day armed, 55.29bps per arm cycle -- both arguments, neither measured from price history
+note warmup 2 bars, min dwell 12 bars, hysteresis at 0.98x the arm quantile, bar inferred as 5min from the timestamps
+note hand veto INERT: ledger empty -- no level has been written down yet, so the veto is the identity
+                                   what each schedule costs, and what one caught episode has to pay                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ schedule                       ┃     duty ┃ funded days ┃ arms ┃ caught ┃ coverage ┃ carry bps ┃ cycle bps ┃ breakeven bps/episode ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
+│ always armed                   │ 100.000% │     2,219.9 │    1 │  2,483 │   100.0% │     6,660 │        55 │                     3 │
+│ best fixed q=0.995 (hindsight) │   1.155% │        25.6 │  129 │    107 │     4.3% │        77 │     7,132 │                    67 │
+│ walk-forward threshold         │   3.302% │        73.3 │  628 │    295 │    11.9% │       220 │    34,722 │                   118 │
+│ walk-forward + hand veto       │   3.302% │        73.3 │  628 │    295 │    11.9% │       220 │    34,722 │                   118 │
+└────────────────────────────────┴──────────┴─────────────┴──────┴────────┴──────────┴───────────┴───────────┴───────────────────────┘
+  every fixed threshold, priced with hindsight (shape only, not deployable)  
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ arm q ┃    duty ┃ funded days ┃  arms ┃ caught ┃ coverage ┃ breakeven bps ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│   0.9 │ 12.045% │       267.4 │ 1,826 │    956 │    38.5% │           106 │
+│  0.95 │  6.369% │       141.4 │ 1,021 │    604 │    24.3% │            94 │
+│  0.98 │  2.967% │        65.9 │   418 │    304 │    12.2% │            77 │
+│  0.99 │  1.810% │        40.2 │   220 │    180 │     7.2% │            68 │
+│ 0.995 │  1.155% │        25.6 │   129 │    107 │     4.3% │            67 │
+│ 0.999 │  0.394% │         8.8 │    33 │     26 │     1.0% │            71 │
+└───────┴─────────┴─────────────┴───────┴────────┴──────────┴───────────────┘
+   what the 149 folds were armed at, and why   
+┏━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ arm q ┃ folds ┃ reason                      ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│   0.9 │    74 │ chosen on trailing window   │
+│  0.95 │    15 │ chosen on trailing window   │
+│  0.98 │    30 │ chosen on trailing window   │
+│  0.99 │     6 │ chosen on trailing window   │
+│  0.99 │    21 │ default (no usable history) │
+│ 0.995 │     1 │ chosen on trailing window   │
+│ 0.999 │     2 │ chosen on trailing window   │
+└───────┴───────┴─────────────────────────────┘
+relief the gate makes one caught episode 0.0x cheaper to wait for than standing armed all year
+hindsight gap +51bps per episode, the cost of choosing the threshold forward instead of in hindsight
+
+DO NOT FUND: a caught episode must net 118bps to cover 73.3 funded days and 628 arms; you are willing to defend 72bps. Short by 47bps.
+
+[elapsed 2s]
+
+dollar translation (central case)
+  gated breakeven 15bps/episode, always-armed 3bps/episode
+  an episode worth $7,160 (CRISIS regime, 697 attempts @ +9.96bps) supports parked notional up to
+      $     4,924,858 gated   vs   $  26,669,290 always armed
+  an episode worth $12,237 (5ms latency best case, 704 attempts @ +15.46bps) supports parked notional up to
+      $     8,416,968 gated   vs   $  45,579,903 always armed
+
+elapsed 2s

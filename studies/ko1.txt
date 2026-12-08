@@ -1,0 +1,52 @@
+                 A. The measured reversal book: per-trade distribution and arrival rate                  
+┏━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ book        ┃ trades ┃ per yr ┃ mean bps ┃ std bps ┃  skew ┃ worst ┃  best ┃ % up ┃ median gap (days) ┃
+┡━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ rev5_btc    │     89 │   12.9 │   +131.4 │   390.7 │ -0.57 │ -1577 │ +1450 │  70% │               4.1 │
+│ rev5_basket │  2,385 │  345.0 │    +71.1 │   344.0 │ -0.71 │ -2910 │ +2111 │  63% │               0.2 │
+│ rev3_btc    │    419 │   60.6 │    +28.7 │   284.6 │ +0.20 │ -1935 │ +2739 │  62% │               0.8 │
+│ rev3_basket │  8,869 │ 1282.9 │    +36.8 │   226.5 │ -0.28 │ -2798 │ +2916 │  60% │               0.1 │
+└─────────────┴────────┴────────┴──────────┴─────────┴───────┴───────┴───────┴──────┴───────────────────┘
+6.9 years of 5-minute bars, 20 perps. bps of NOTIONAL, net of the 3.4bps VIP round trip. At leverage L a trade moves equity by L x these bps. Survivorship and alt slippage 
+both flatter these numbers (CONTRACT 35); that bias carries into everything below.
+
+                  B. Trailing-barrier bound, Monte Carlo vs closed form (D = 10,000 units of equity)                  
+┏━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃ per-step drift ┃ per-step vol ┃ 2*mu*D/sigma^2 ┃   MC E ┃ closed form ┃    err ┃ MC median ┃ mean steps ┃ censored ┃
+┡━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━┩
+│ +0.0           │         1000 │          +0.00 │ 10,624 │      10,000 │  +6.2% │     7,212 │        124 │     0.0% │
+│ +0.0           │          300 │          +0.00 │ 10,217 │      10,000 │  +2.2% │     6,972 │      1,198 │     0.0% │
+│ +0.0           │          100 │          +0.00 │ 10,074 │      10,000 │  +0.7% │     6,999 │     10,196 │     0.0% │
+│ +5.0           │          300 │          +1.11 │ 19,308 │      18,340 │  +5.3% │    13,299 │      1,824 │     0.0% │
+│ +15.0          │          300 │          +3.33 │ 92,017 │      81,095 │ +13.5% │    63,435 │      5,445 │     0.0% │
+│ -5.0           │          300 │          -1.11 │  5,986 │       6,037 │  -0.9% │     4,066 │        838 │     0.0% │
+│ -15.0          │          300 │          -3.33 │  2,712 │       2,893 │  -6.3% │     1,839 │        495 │     0.0% │
+│ -5.0           │          100 │         -10.00 │    942 │       1,000 │  -5.8% │       643 │      1,824 │     0.0% │
+└────────────────┴──────────────┴────────────────┴────────┴─────────────┴────────┴───────────┴────────────┴──────────┘
+'censored' = paths still alive at 200k steps; their banked HWM is counted as-is, so a large censored share biases MC DOWN. The driftless rows are the bound itself: E = D 
+exactly, whatever the step size -- a coin-flipper under a $10k trailing limit earns $10k gross before breaching, and bet size does not change it. Positive drift is exponential
+in 2*mu*D/sigma^2; negative drift is capped below D.
+
+                                  C. The inversion: expected gross profit before breach vs BET SIZE                                  
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ edge per trade    ┃ bet size (vol/trade) ┃ 2*mu*D/sigma^2 ┃                          E ┃   vs driftless bound ┃ own-money verdict ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ + edge (+10/unit) │                 0.5x │         +40.00 │ 58,846,316,709,254,995,968 │ 5884631670925500.00x │ bet small         │
+│ + edge (+10/unit) │                 1.0x │         +20.00 │            242,582,597,205 │         24258259.72x │ bet small         │
+│ + edge (+10/unit) │                 2.0x │         +10.00 │                 22,025,466 │             2202.55x │ bet small         │
+│ + edge (+10/unit) │                 4.0x │          +5.00 │                    294,826 │               29.48x │ bet small         │
+│ + edge (+10/unit) │                 8.0x │          +2.50 │                     44,730 │                4.47x │ bet small         │
+│ zero edge         │                 0.5x │          +0.00 │                     10,000 │                1.00x │ irrelevant        │
+│ zero edge         │                 1.0x │          +0.00 │                     10,000 │                1.00x │ irrelevant        │
+│ zero edge         │                 2.0x │          +0.00 │                     10,000 │                1.00x │ irrelevant        │
+│ zero edge         │                 4.0x │          +0.00 │                     10,000 │                1.00x │ irrelevant        │
+│ zero edge         │                 8.0x │          +0.00 │                     10,000 │                1.00x │ irrelevant        │
+│ - edge (-10/unit) │                 0.5x │         -40.00 │                        250 │                0.03x │ bet LARGE         │
+│ - edge (-10/unit) │                 1.0x │         -20.00 │                        500 │                0.05x │ bet LARGE         │
+│ - edge (-10/unit) │                 2.0x │         -10.00 │                      1,000 │                0.10x │ bet LARGE         │
+│ - edge (-10/unit) │                 4.0x │          -5.00 │                      1,987 │                0.20x │ bet LARGE         │
+│ - edge (-10/unit) │                 8.0x │          -2.50 │                      3,672 │                0.37x │ bet LARGE         │
+└───────────────────┴──────────────────────┴────────────────┴────────────────────────────┴──────────────────────┴───────────────────┘
+Same per-unit edge throughout; only size changes. The exponent carries a 1/s, so an edge is worth exponentially more at small size, while a NEGATIVE edge is diluted toward the
+driftless bound by betting bigger. Hence the inversion: inside the barrier, a losing trader's best play is maximum variance. What stops it is not the math -- it is the 
+rulebook, measured next.

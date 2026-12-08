@@ -1,0 +1,120 @@
+
+Reversal rule at -5%, 1h hold, 20 perps  2020-01 -> 2026-11 (6.9y)
+                             per asset (-5% rule)                             
+┏━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃ symbol   ┃       bars ┃ trades ┃ per yr ┃ mean net ┃ median ┃ % up ┃ worst ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ ADAUSDT  │    718,752 │    369 │   54.0 │      +78 │   +111 │   69 │ -4463 │
+│ APTUSDT  │    433,128 │    197 │   47.9 │      +35 │    +74 │   61 │ -1764 │
+│ ARBUSDT  │    388,332 │    167 │   45.2 │      +68 │   +111 │   65 │ -2528 │
+│ ATOMUSDT │    716,686 │    435 │   63.9 │      +59 │    +65 │   59 │ -4647 │
+│ AVAXUSDT │    650,796 │    492 │   79.5 │      +74 │    +77 │   63 │ -3746 │
+│ BNBUSDT  │    715,872 │    227 │   33.4 │      +74 │    +96 │   67 │ -1976 │
+│ BTCUSDT  │    727,488 │     89 │   12.9 │     +131 │   +106 │   70 │ -1577 │
+│ DOGEUSDT │    672,372 │    599 │   93.7 │      +62 │    +93 │   62 │ -3086 │
+│ DOTUSDT  │    660,012 │    349 │   55.6 │      +53 │    +69 │   59 │ -3761 │
+│ ETHUSDT  │    727,488 │    190 │   27.5 │      +79 │    +80 │   65 │ -1244 │
+│ FILUSDT  │    642,744 │    395 │   64.5 │      +38 │    +78 │   63 │ -2919 │
+│ INJUSDT  │    451,263 │    241 │   56.2 │      +35 │    +73 │   61 │ -2975 │
+│ LINKUSDT │    722,784 │    399 │   58.1 │      +53 │    +92 │   62 │ -2765 │
+│ LTCUSDT  │    723,647 │    289 │   41.9 │      +75 │   +104 │   70 │ -1706 │
+│ NEARUSDT │    643,008 │    540 │   88.2 │      +61 │    +46 │   58 │ -2560 │
+│ OPUSDT   │    473,304 │    316 │   70.2 │      +38 │    +50 │   60 │ -3104 │
+│ SOLUSDT  │    651,948 │    470 │   75.7 │      +68 │    +64 │   61 │ -2910 │
+│ SUIUSDT  │    376,512 │    146 │   40.8 │      +97 │   +112 │   70 │ -1195 │
+│ TIAUSDT  │    324,360 │    206 │   66.8 │      +44 │    +79 │   60 │ -3377 │
+│ XRPUSDT  │    724,508 │    427 │   61.9 │      +58 │    +89 │   65 │ -2596 │
+│ — ALL —  │ 12,145,004 │  6,543 │  946.5 │      +61 │    +81 │   63 │ -4647 │
+└──────────┴────────────┴────────┴────────┴──────────┴────────┴──────┴───────┘
+             how clustered are the entries?             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ metric                                      ┃  value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│ trades                                      │  6,543 │
+│ distinct hours with a trade                 │  2,385 │
+│ distinct days with a trade                  │    910 │
+│ trades per firing hour (mean)               │   2.74 │
+│ trades per firing hour (max)                │     20 │
+│ share of trades in multi-asset hours        │    77% │
+│ mean pairwise corr, same-hour returns       │ +0.628 │
+│ avg simultaneous trades when >1 fires       │   5.61 │
+│ -> effective independent bets per such hour │   1.44 │
+│ EFFECTIVE independent events per year       │  345.0 │
+│ BTC-only trades per year                    │   12.9 │
+└─────────────────────────────────────────────┴────────┘
+ equal-weight basket: one combined position per firing 
+                         hour                          
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ measure                            ┃          value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ firing hours                       │          2,385 │
+│ mean basket return, net of vip fee │      +71.1 bps │
+│ 95% CI (day-clustered)             │ +57.3 .. +84.4 │
+│ median                             │      +77.4 bps │
+│ % up                               │            63% │
+│ worst hour                         │    -2909.8 bps │
+│ 5th pct                            │     -424.0 bps │
+│ bps per year at +0bps slippage     │        +24,519 │
+│ bps per year at +25bps slippage    │        +15,894 │
+│ bps per year at +50bps slippage    │         +7,269 │
+└────────────────────────────────────┴────────────────┘
+
+Reversal rule at -3%, 1h hold, 20 perps  2020-01 -> 2026-11 (6.9y)
+                             per asset (-3% rule)                             
+┏━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━┳━━━━━━━┓
+┃ symbol   ┃       bars ┃ trades ┃ per yr ┃ mean net ┃ median ┃ % up ┃ worst ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━╇━━━━━━━┩
+│ ADAUSDT  │    718,752 │  1,513 │  221.5 │      +30 │    +43 │   59 │ -4653 │
+│ APTUSDT  │    433,128 │    912 │  221.6 │      +19 │    +31 │   57 │ -1818 │
+│ ARBUSDT  │    388,332 │    737 │  199.7 │      +17 │    +22 │   56 │ -2528 │
+│ ATOMUSDT │    716,686 │  1,977 │  290.2 │      +23 │    +35 │   58 │ -5467 │
+│ AVAXUSDT │    650,796 │  2,151 │  347.8 │      +29 │    +35 │   58 │ -4786 │
+│ BNBUSDT  │    715,872 │    884 │  129.9 │      +32 │    +47 │   60 │ -2383 │
+│ BTCUSDT  │    727,488 │    419 │   60.6 │      +29 │    +41 │   62 │ -1935 │
+│ DOGEUSDT │    672,372 │  1,837 │  287.5 │      +18 │    +41 │   58 │ -2874 │
+│ DOTUSDT  │    660,012 │  1,507 │  240.3 │      +37 │    +49 │   61 │ -3761 │
+│ ETHUSDT  │    727,488 │    881 │  127.4 │      +12 │    +25 │   57 │ -1412 │
+│ FILUSDT  │    642,744 │  1,612 │  263.3 │       +8 │    +35 │   58 │ -2919 │
+│ INJUSDT  │    451,263 │  1,231 │  287.1 │       +7 │    +17 │   54 │ -2975 │
+│ LINKUSDT │    722,784 │  1,791 │  260.7 │      +18 │    +32 │   57 │ -2888 │
+│ LTCUSDT  │    723,647 │  1,241 │  180.1 │      +13 │    +34 │   58 │ -3179 │
+│ NEARUSDT │    643,008 │  2,449 │  399.9 │      +18 │    +25 │   56 │ -2922 │
+│ OPUSDT   │    473,304 │  1,321 │  293.7 │      +11 │    +23 │   55 │ -3104 │
+│ SOLUSDT  │    651,948 │  1,929 │  310.7 │      +20 │    +27 │   57 │ -2072 │
+│ SUIUSDT  │    376,512 │    835 │  233.3 │      +25 │    +37 │   59 │ -1986 │
+│ TIAUSDT  │    324,360 │  1,107 │  359.1 │      +26 │    +28 │   57 │ -3886 │
+│ XRPUSDT  │    724,508 │  1,504 │  218.0 │      +25 │    +49 │   61 │ -2209 │
+│ — ALL —  │ 12,145,004 │ 27,838 │ 4026.9 │      +21 │    +33 │   58 │ -5467 │
+└──────────┴────────────┴────────┴────────┴──────────┴────────┴──────┴───────┘
+             how clustered are the entries?             
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ metric                                      ┃  value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│ trades                                      │ 27,838 │
+│ distinct hours with a trade                 │  8,869 │
+│ distinct days with a trade                  │  1,949 │
+│ trades per firing hour (mean)               │   3.14 │
+│ trades per firing hour (max)                │     20 │
+│ share of trades in multi-asset hours        │    83% │
+│ mean pairwise corr, same-hour returns       │ +0.646 │
+│ avg simultaneous trades when >1 fires       │   5.62 │
+│ -> effective independent bets per such hour │   1.41 │
+│ EFFECTIVE independent events per year       │ 1282.9 │
+│ BTC-only trades per year                    │   60.6 │
+└─────────────────────────────────────────────┴────────┘
+ equal-weight basket: one combined position per firing 
+                         hour                          
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ measure                            ┃          value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ firing hours                       │          8,869 │
+│ mean basket return, net of vip fee │      +36.8 bps │
+│ 95% CI (day-clustered)             │ +31.6 .. +41.8 │
+│ median                             │      +40.4 bps │
+│ % up                               │            60% │
+│ worst hour                         │    -2797.7 bps │
+│ 5th pct                            │     -280.8 bps │
+│ bps per year at +0bps slippage     │        +47,228 │
+│ bps per year at +25bps slippage    │        +15,155 │
+│ bps per year at +50bps slippage    │        -16,919 │
+└────────────────────────────────────┴────────────────┘

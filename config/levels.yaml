@@ -1,0 +1,25 @@
+# Hand-entered levels: the discretionary half of signal/levels.py.
+#
+# Every entry needs `as_of`: the UTC time YOU decided the level mattered. The
+# features built from this file are invisible to any bar before that time, so a
+# level typed in today contributes nothing to a backtest of last year. That is
+# deliberate and it is the only thing that makes the overlay honest -- see the
+# module docstring and CONTRACT.md invariant 17.
+#
+# The consequence, stated plainly: this file has no track record until it has
+# been kept for a while. Add levels as you form the view, before the move, and
+# the record accrues. Add them after and the backtest is a memory test.
+#
+# `price` is in USD. `note` is for you; nothing reads it.
+
+levels: []
+
+# Example of the shape (delete the comment markers and edit, do not backdate):
+#
+# levels:
+#   - price: 100000
+#     as_of: 2026-12-06T00:00:00Z
+#     note: round six figures; held on the October retest
+#   - price: 85000
+#     as_of: 2026-12-06T00:00:00Z
+#     note: next major shelf under spot

@@ -1,0 +1,12 @@
+  [z3 15/71] 34s
+  [z3 30/71] 71s
+  [z3 45/71] 119s
+  [z3 60/71] 180s
+z3: 8,347 fills around 78 episodes -> /private/tmp/claude-501/s/166282999828/scratchpad/fills_z3.parquet  [236s]
+  [raw 15/71] 271s
+  [raw 30/71] 308s
+  [raw 45/71] 356s
+  [raw 60/71] 418s
+raw: 209,209 fills around 78 episodes -> /private/tmp/claude-501/s/166282999828/scratchpad/fills_raw.parquet  [474s]
+
+DONE in 474s

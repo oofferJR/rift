@@ -1,0 +1,15 @@
+
+Aave V3 across six chains: prize divided by queue
+Revenue = debt x 0.045 (5% bonus less the 10% protocol fee). Gas NOT charged: on an L2 most of the real cost is the L1 data fee, a separate `l1Fee` receipt field, so charging L2 gas the
+mainnet way would make every L2 look free to compete on. Polygon's public node serves 30 days, the rest 180, so each is annualised by its own window.
+
+┏━━━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃ chain     ┃ days ┃ events ┃ liquidators ┃  revenue $ ┃ rev/liquidator $ ┃ ANNUALISED rev/liq $ ┃ events/liq ┃   HHI ┃ top1 % ┃ median event $ ┃ unpriced ┃
+┡━━━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩
+│ ethereum  │  180 │  8,286 │         341 │ 33,931,175 │           99,505 │              201,774 │       24.3 │ 1,735 │   39.7 │            134 │       68 │
+│ arbitrum  │  180 │  6,931 │         201 │  1,086,145 │            5,404 │               10,958 │       34.5 │ 1,101 │   27.5 │             25 │       29 │
+│ base      │   30 │  4,417 │         157 │    990,314 │            6,308 │               76,744 │       28.1 │ 2,099 │   43.6 │             28 │        0 │
+│ polygon   │   30 │  6,317 │         104 │    559,137 │            5,376 │               65,412 │       60.7 │ 1,370 │   29.0 │             14 │       56 │
+│ avalanche │   30 │  1,991 │          68 │    227,947 │            3,352 │               40,785 │       29.3 │ 2,157 │   37.0 │              8 │      494 │
+│ optimism  │  180 │  6,087 │         113 │     80,846 │              715 │                1,451 │       53.9 │   823 │   15.7 │              0 │        5 │
+└───────────┴──────┴────────┴─────────────┴────────────┴──────────────────┴──────────────────────┴────────────┴───────┴────────┴────────────────┴──────────┘

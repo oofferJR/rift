@@ -1,0 +1,84 @@
+
+The funded prop account, priced as a knock-out call
+Book: measured -5% reversal basket, 2385 trades, mean +71bps, std 344bps, worst -2910bps, mean gap 1.1d (median 0.2d). $100k account, 3-year horizon, 40k paths. EV is expected dollars to the TRADER, net of
+the fee, per attempt.
+
+                                             0. One trade is enough: how often a single trade breaches a 5% daily loss limit                                              
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ notional/account ┃ per-trade vol (% of acct) ┃ worst trade (% of acct) ┃ P(one trade breaches) empirical ┃ same, if returns were Gaussian ┃ P(at least one in 3 years) ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 0.1x             │                      0.3% │                   -2.9% │                           0.00% │                          0.00% │                       0.0% │
+│ 0.15x            │                      0.5% │                   -4.4% │                           0.00% │                          0.00% │                       0.0% │
+│ 0.2x             │                      0.7% │                   -5.8% │                           0.04% │                          0.00% │                      35.4% │
+│ 0.3x             │                      1.0% │                   -8.7% │                           0.29% │                          0.00% │                      95.3% │
+│ 0.5x             │                      1.7% │                  -14.5% │                           0.96% │                          0.09% │                     100.0% │
+│ 1x               │                      3.4% │                  -29.1% │                           3.86% │                          4.84% │                     100.0% │
+└──────────────────┴───────────────────────────┴─────────────────────────┴─────────────────────────────────┴────────────────────────────────┴────────────────────────────┘
+1041 trades in a 3-year horizon at this arrival rate. The empirical column runs well above the Gaussian one at every size: fitting a normal to this book would have understated the chance of instant death 
+and recommended a bigger position. This is the whole reason the sweep below bootstraps the real trades.
+
+                                               1. Is the option worth its premium? (firm A: two-phase, 10% static DD, 5% daily, 80% split, $500)                                               
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ drift assumption             ┃ notional/account ┃ per-trade vol (% of acct) ┃ EV net of fee $ ┃   E/fee ┃ median $ ┃ P(any payout) ┃ P(funded) ┃ P(profit) ┃     E ┃ P(breach) ┃ 90th pct $ ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ measured, 0bps slip          │             0.1x │                      0.3% │         +48,198 │  97.40x │  +48,146 │        100.0% │    100.0% │    100.0% │ 42.36 │        0% │    +61,072 │
+│ measured, 0bps slip          │             0.2x │                      0.7% │         +72,287 │ 145.57x │  +82,578 │         91.6% │     92.9% │     91.6% │ 31.48 │       56% │   +125,995 │
+│ measured, 0bps slip          │             0.3x │                      1.0% │         +40,864 │  82.73x │  +23,075 │         75.6% │     80.8% │     75.6% │ 11.54 │       97% │   +113,415 │
+│ measured, 0bps slip          │             0.5x │                      1.7% │         +18,579 │  38.16x │   +4,106 │         55.3% │     67.4% │     55.3% │  3.00 │      100% │    +57,972 │
+│ measured, 0bps slip          │               1x │                      3.4% │          +8,030 │  17.06x │     -500 │         28.6% │     54.0% │     28.6% │  0.61 │      100% │    +31,583 │
+│ measured, -25bps slip        │             0.1x │                      0.3% │         +27,776 │  56.55x │  +27,783 │         99.6% │     99.7% │     99.6% │ 31.34 │        1% │    +39,739 │
+│ measured, -25bps slip        │             0.2x │                      0.7% │         +39,621 │  80.24x │  +37,824 │         84.9% │     86.9% │     84.9% │ 22.12 │       68% │    +82,373 │
+│ measured, -25bps slip        │             0.3x │                      1.0% │         +21,373 │  43.75x │   +8,844 │         64.9% │     70.8% │     64.9% │  7.72 │       99% │    +62,836 │
+│ measured, -25bps slip        │             0.5x │                      1.7% │          +9,514 │  20.03x │     -500 │         43.4% │     55.8% │     43.4% │  1.95 │      100% │    +33,204 │
+│ measured, -25bps slip        │               1x │                      3.4% │          +3,917 │   8.83x │     -500 │         20.3% │     43.6% │     20.3% │  0.38 │      100% │    +16,604 │
+│ measured, -50bps slip        │             0.1x │                      0.3% │          +8,707 │  18.41x │   +7,927 │         83.1% │     84.9% │     83.1% │ 12.86 │       10% │    +18,998 │
+│ measured, -50bps slip        │             0.2x │                      0.7% │         +13,152 │  27.30x │   +6,372 │         64.2% │     68.0% │     64.2% │  9.63 │       87% │    +38,637 │
+│ measured, -50bps slip        │             0.3x │                      1.0% │          +7,353 │  15.71x │     -500 │         45.0% │     51.7% │     45.0% │  3.49 │      100% │    +25,581 │
+│ measured, -50bps slip        │             0.5x │                      1.7% │          +3,725 │   8.45x │     -500 │         28.8% │     40.1% │     28.8% │  1.01 │      100% │    +15,123 │
+│ measured, -50bps slip        │               1x │                      3.4% │          +1,555 │   4.11x │     -500 │         12.8% │     31.9% │     12.8% │  0.21 │      100% │     +4,092 │
+│ zero edge (demeaned)         │             0.1x │                      0.3% │            +380 │   1.76x │     -500 │         19.4% │     22.1% │     19.4% │  1.39 │       47% │     +2,955 │
+│ zero edge (demeaned)         │             0.2x │                      0.7% │          +1,966 │   4.93x │     -500 │         27.5% │     31.8% │     27.5% │  2.04 │       98% │     +8,872 │
+│ zero edge (demeaned)         │             0.3x │                      1.0% │          +1,565 │   4.13x │     -500 │         22.4% │     28.6% │     22.4% │  1.08 │      100% │     +7,088 │
+│ zero edge (demeaned)         │             0.5x │                      1.7% │          +1,111 │   3.22x │     -500 │         16.8% │     25.7% │     16.8% │  0.46 │      100% │     +4,790 │
+│ zero edge (demeaned)         │               1x │                      3.4% │            +488 │   1.98x │     -500 │          7.8% │     23.0% │      7.8% │  0.12 │      100% │       -500 │
+│ retail (demeaned - 40bps rt) │             0.1x │                      0.3% │            -500 │   0.00x │     -500 │          0.0% │      0.0% │      0.0% │  0.00 │      100% │       -500 │
+│ retail (demeaned - 40bps rt) │             0.2x │                      0.7% │            -482 │   0.04x │     -500 │          0.7% │      1.1% │      0.7% │  0.02 │      100% │       -500 │
+│ retail (demeaned - 40bps rt) │             0.3x │                      1.0% │            -430 │   0.14x │     -500 │          1.9% │      3.2% │      1.9% │  0.04 │      100% │       -500 │
+│ retail (demeaned - 40bps rt) │             0.5x │                      1.7% │            -339 │   0.32x │     -500 │          3.2% │      7.2% │      3.2% │  0.06 │      100% │       -500 │
+│ retail (demeaned - 40bps rt) │               1x │                      3.4% │            -290 │   0.42x │     -500 │          2.5% │     10.6% │      2.5% │  0.03 │      100% │       -500 │
+└──────────────────────────────┴──────────────────┴───────────────────────────┴─────────────────┴─────────┴──────────┴───────────────┴───────────┴───────────┴───────┴───────────┴────────────┘
+Cross-check against the closed form (firm A, zero edge). A driftless account passes a static-DD phase with probability dd/(dd+target), so P(funded) = 0.556 x 0.667 = 0.370; once funded the ladder bound of 
+ko1.py gives gross = dd = $10,000. Predicted EV = $2,463; simulated = $1,966 (-20%). The simulation sits BELOW the bound, and table 0 says why: the left tail trips the daily loss limit before the ladder 
+can be climbed. Two independent routes to the same order of magnitude is the check that the rulebook code is not inventing money.
+
+                                                                2. The same trader against five term sheets (leverage re-optimised for each)                                                                 
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃                      ┃       ┃     ┃                ┃       ┃       ┃                       ┃           ┃          ┃        ┃           ┃           ┃       median days to ┃                ┃             ┃
+┃ term sheet           ┃ fee $ ┃  DD ┃ DD kind        ┃ daily ┃ split ┃ extra rules           ┃ best size ┃ EV net $ ┃  E/fee ┃ P(payout) ┃ P(breach) ┃               breach ┃ ZERO-edge EV $ ┃ retail EV $ ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ A two-phase, static  │   500 │ 10% │ static         │    5% │   80% │ -                     │     0.15x │  +73,698 │ 148.4x │       99% │       10% │                  533 │         +1,966 │        -290 │
+│ DD                   │       │     │                │       │       │                       │           │          │        │           │           │                      │                │             │
+│ B one-phase, no      │   600 │ 10% │ static         │     - │   80% │ no daily limit        │      0.3x │ +124,573 │ 208.6x │       97% │       51% │                  473 │         +5,104 │        +654 │
+│ daily limit          │       │     │                │       │       │                       │           │          │        │           │           │                      │                │             │
+│ C instant funding,   │ 1,000 │  6% │ trailing       │    3% │   50% │ no fee refund         │      0.1x │  +31,724 │  32.7x │       99% │       24% │                  503 │         +1,781 │        -209 │
+│ trailing             │       │     │                │       │       │                       │           │          │        │           │           │                      │                │             │
+│ D two-phase +        │   500 │ 10% │ static         │    5% │   80% │ min 5d, consistency   │     0.15x │  +72,095 │ 145.2x │       98% │        9% │                  527 │         +1,583 │        -460 │
+│ consistency          │       │     │                │       │       │ 25%                   │           │          │        │           │           │                      │                │             │
+│ E trail-to-breakeven │   700 │  8% │ trail_to_start │    4% │   85% │ min 3d                │     0.15x │  +62,056 │  89.7x │       93% │       48% │                  457 │         +1,163 │        -453 │
+└──────────────────────┴───────┴─────┴────────────────┴───────┴───────┴───────────────────────┴───────────┴──────────┴────────┴───────────┴───────────┴──────────────────────┴────────────────┴─────────────┘
+                                           3. Ablation: which rule is actually the defence? (firm D, leverage re-optimised in every row)                                           
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ ruleset                    ┃ measured: best size ┃ measured EV $ ┃ d vs as-written ┃ ZERO-edge: best size ┃ zero-edge EV $ ┃ d vs as-written ┃ P(payout) zero ┃ P(blocked) zero ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ as written (every rule on) │                0.2x │       +70,744 │               - │                 0.2x │         +1,583 │               - │          18.2% │           27.3% │
+│ drop the consistency rule  │                0.2x │       +72,246 │          +1,502 │                 0.2x │         +1,955 │            +373 │          27.4% │            0.0% │
+│ drop minimum trading days  │                0.2x │       +70,877 │            +134 │                 0.2x │         +1,618 │             +35 │          19.1% │           27.5% │
+│ drop the daily loss limit  │                0.5x │      +138,544 │         +67,800 │                 0.5x │         +2,836 │          +1,254 │          14.9% │           26.0% │
+│ drop the phase targets     │                0.2x │       +81,470 │         +10,727 │                 0.2x │         +6,602 │          +5,019 │          58.7% │           86.4% │
+│ static DD -> pure trailing │                0.2x │       +68,360 │          -2,384 │                 0.2x │           +998 │            -585 │          13.8% │           22.5% │
+│ drawdown 10% -> 20%        │                0.2x │       +71,622 │            +879 │                 0.2x │         +2,317 │            +734 │          24.5% │           35.3% │
+│ halve the fee              │                0.2x │       +70,772 │             +29 │                 0.2x │         +1,787 │            +204 │          18.2% │           27.3% │
+│ no rules at all            │                0.3x │      +131,290 │         +60,547 │                   1x │        +10,515 │          +8,932 │          59.7% │            0.0% │
+└────────────────────────────┴─────────────────────┴───────────────┴─────────────────┴──────────────────────┴────────────────┴─────────────────┴────────────────┴─────────────────┘
+The zero-edge column is the one that matters: a coin-flipper's EV is the firm's own mispricing, and it does not depend on any edge existing. Watch its optimal LEVERAGE as well -- when that sits at the 
+position cap, the trader wants more variance than the rules allow, which is the inversion ko1.py predicts.

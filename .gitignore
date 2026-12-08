@@ -1,0 +1,27 @@
+# Virtualenv — recreate with: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# The data cache: ~11G of Binance archive pulls and built panels. Deliberately
+# untracked. Every byte of it is re-fetchable from public keyless sources
+# (data.binance.vision, Deribit's public API, public RPC endpoints), so it is
+# derived data rather than input, and it is far too large for a repository.
+store/
+
+# Run outputs
+logs/*
+reports/*
+!logs/.gitkeep
+!reports/.gitkeep
+
+# macOS
+.DS_Store

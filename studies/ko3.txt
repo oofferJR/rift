@@ -1,0 +1,13 @@
+                                         Breakeven net edge per trade, by term sheet (347 trades/yr, $100k account, 3-year horizon)                                         
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ term sheet                  ┃ fee $ ┃  DD ┃ daily ┃ split ┃ breakeven bps/trade ┃ = bps/yr of notional ┃ size at breakeven ┃ EV at zero edge $ ┃ verdict                 ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ A two-phase, static DD      │   500 │ 10% │    5% │   80% │               -19.8 │               -6,884 │              0.5x │            +1,978 │ reversal book clears it │
+│ B one-phase, no daily limit │   600 │ 10% │     - │   80% │               -36.6 │              -12,727 │              0.5x │            +4,482 │ reversal book clears it │
+│ C instant funding, trailing │ 1,000 │  6% │    3% │   50% │               -27.6 │               -9,592 │              0.3x │            +1,824 │ reversal book clears it │
+│ D two-phase + consistency   │   500 │ 10% │    5% │   80% │               -12.2 │               -4,238 │              0.3x │            +1,605 │ reversal book clears it │
+│ E trail-to-breakeven        │   700 │  8% │    4% │   85% │               -14.3 │               -4,971 │              0.5x │            +1,200 │ reversal book clears it │
+└─────────────────────────────┴───────┴─────┴───────┴───────┴─────────────────────┴──────────────────────┴───────────────────┴───────────────────┴─────────────────────────┘
+The measured -5% reversal basket runs at +71.1bps per trade before slippage, +46.1 at 25bps and +21.1 at 50bps (CONTRACT 35). A NEGATIVE breakeven means the option pays a coin-flipper, so 
+the fee is mispriced on that sheet and no edge is needed to justify buying it -- which is a statement about the firm, not about trading skill. Counterparty risk is not priced anywhere in 
+this table and is the dominant real risk.

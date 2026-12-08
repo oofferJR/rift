@@ -1,0 +1,77 @@
+                                A. The whole complex by year: the drain is a market fact, not twenty separate ones                                 
+┏━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ year ┃ symbols live ┃ settlements ┃ mean ann % ┃ median ann % ┃ % of settlements >30% ┃ % >100% ┃ % negative ┃ % pinned AT the 10.95% base rate ┃
+┡━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 2020 │           14 │      10,426 │     +14.27 │       +10.95 │                20.92% │   4.92% │      10.6% │                            46.7% │
+│ 2021 │           14 │      15,330 │     +37.49 │       +10.95 │                34.01% │  11.74% │       6.8% │                            43.4% │
+│ 2022 │           17 │      16,681 │      -9.59 │        +3.26 │                 0.01% │   0.00% │      39.0% │                            32.2% │
+│ 2023 │           20 │      20,560 │      +5.59 │       +10.95 │                 4.91% │   0.07% │      20.1% │                            43.0% │
+│ 2024 │           20 │      23,058 │     +10.41 │       +10.95 │                11.05% │   0.66% │      14.2% │                            42.2% │
+│ 2025 │           20 │      22,995 │      +0.90 │        +5.08 │                 0.05% │   0.00% │      30.2% │                            32.2% │
+│ 2026 │           20 │      21,041 │      +0.39 │        +2.82 │                 0.00% │   0.00% │      35.7% │                            20.5% │
+└──────┴──────────────┴─────────────┴────────────┴──────────────┴───────────────────────┴─────────┴────────────┴──────────────────────────────────┘
+                   B. The 2025-26 negative-funding regime per symbol, and what the MIRROR trade (long perp / short spot) would need from borrow                   
+┏━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ symbol   ┃ settlements ┃ mean ann % ┃ % negative ┃ mean when negative ┃ longest negative run ┃ gross if always on ┃ borrow it must beat ┃ reading              ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│ APTUSDT  │       2,097 │      -9.04 │      51.2% │             -24.93 │        1392h (58.0d) │             +9.04% │             <+8.98% │ pays the long        │
+│ ATOMUSDT │       2,097 │      -8.84 │      61.4% │             -18.97 │         632h (26.3d) │             +8.84% │             <+8.79% │ pays the long        │
+│ INJUSDT  │       2,097 │      -4.63 │      45.9% │             -19.50 │          216h (9.0d) │             +4.63% │             <+4.57% │ pays the long        │
+│ DOTUSDT  │       2,097 │      -1.26 │      38.7% │             -16.37 │          232h (9.7d) │             +1.26% │             <+1.21% │ marginal             │
+│ TIAUSDT  │       4,193 │      -0.93 │      34.6% │             -19.68 │          136h (5.7d) │             +0.93% │             <+0.88% │ marginal             │
+│ SOLUSDT  │       2,097 │      +0.04 │      41.7% │              -9.25 │          176h (7.3d) │             -0.04% │                 n/a │ still pays the short │
+│ BNBUSDT  │       2,097 │      +0.26 │       9.8% │             -17.91 │          160h (6.7d) │             -0.26% │                 n/a │ still pays the short │
+│ AVAXUSDT │       2,097 │      +0.57 │      37.6% │             -11.04 │          160h (6.7d) │             -0.57% │                 n/a │ still pays the short │
+│ OPUSDT   │       2,097 │      +1.37 │      34.7% │             -12.01 │         320h (13.3d) │             -1.37% │                 n/a │ still pays the short │
+│ FILUSDT  │       2,097 │      +1.62 │      30.7% │             -14.09 │          144h (6.0d) │             -1.62% │                 n/a │ still pays the short │
+│ XRPUSDT  │       2,097 │      +2.14 │      36.2% │              -6.71 │          128h (5.3d) │             -2.14% │                 n/a │ still pays the short │
+│ ADAUSDT  │       2,097 │      +2.80 │      31.5% │              -8.95 │           88h (3.7d) │             -2.80% │                 n/a │ still pays the short │
+│ NEARUSDT │       2,097 │      +3.15 │      28.4% │              -9.82 │           80h (3.3d) │             -3.15% │                 n/a │ still pays the short │
+│ SUIUSDT  │       2,097 │      +3.16 │      29.9% │              -6.25 │          120h (5.0d) │             -3.16% │                 n/a │ still pays the short │
+│ ARBUSDT  │       2,097 │      +3.23 │      30.2% │              -7.91 │          128h (5.3d) │             -3.23% │                 n/a │ still pays the short │
+│ ETHUSDT  │       2,097 │      +3.62 │      22.2% │              -4.29 │          128h (5.3d) │             -3.62% │                 n/a │ still pays the short │
+│ DOGEUSDT │       2,097 │      +3.79 │      27.6% │              -4.98 │          104h (4.3d) │             -3.79% │                 n/a │ still pays the short │
+│ BTCUSDT  │       2,097 │      +4.29 │      17.9% │              -3.37 │          112h (4.7d) │             -4.29% │                 n/a │ still pays the short │
+│ LTCUSDT  │       2,097 │      +4.41 │      24.6% │              -4.28 │           80h (3.3d) │             -4.41% │                 n/a │ still pays the short │
+│ LINKUSDT │       2,097 │      +4.94 │      20.7% │              -5.70 │           40h (1.7d) │             -4.94% │                 n/a │ still pays the short │
+└──────────┴─────────────┴────────────┴────────────┴────────────────────┴──────────────────────┴────────────────────┴─────────────────────┴──────────────────────┘
+                                C. Effective number of independent funding bets in the complex, n_eff = n / (1 + (n-1) * mean pairwise corr)                                
+┏━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ window          ┃ symbols ┃ mean pairwise corr ┃ n_eff ┃ firings (>30%) in window ┃ firings on a BTC-quiet settlement ┃ reading                                          ┃
+┡━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 2020-2026 (all) │      20 │              +0.48 │  1.99 │                   10,731 │                             4,114 │ 38% of firings add nothing to a BTC-only monitor │
+│ 2021 only       │      14 │              +0.67 │  1.44 │                    5,213 │                             1,558 │ 30% of firings add nothing to a BTC-only monitor │
+│ 2024 only       │      20 │              +0.75 │  1.32 │                    2,389 │                             1,040 │ 44% of firings add nothing to a BTC-only monitor │
+│ 2025-2026       │      20 │              +0.24 │  3.63 │                       11 │                                11 │ 100% of firings are on names BTC misses          │
+└─────────────────┴─────────┴────────────────────┴───────┴──────────────────────────┴───────────────────────────────────┴──────────────────────────────────────────────────┘
+D. Share of settlements pinned AT the 10.95% base rate (zero 
+ premium). It FALLS -- the premium went negative rather than 
+ to zero. BNBUSDT has no interest term, hence 0% throughout. 
+┏━━━━━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┓
+┃ symbol   ┃ 2020 ┃ 2021 ┃ 2022 ┃ 2023 ┃ 2024 ┃ 2025 ┃ 2026 ┃
+┡━━━━━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━┩
+│ BTCUSDT  │   51 │   43 │   31 │   39 │   42 │   17 │    9 │
+│ ETHUSDT  │   57 │   45 │   26 │   37 │   40 │   19 │    5 │
+│ BNBUSDT  │    0 │    0 │    0 │    0 │    0 │    0 │    0 │
+│ SOLUSDT  │   63 │   52 │   32 │   41 │   37 │   19 │   15 │
+│ XRPUSDT  │   62 │   42 │   30 │   52 │   49 │   30 │   13 │
+│ ADAUSDT  │   64 │   44 │   32 │   57 │   50 │   41 │   29 │
+│ DOGEUSDT │   64 │   43 │   44 │   55 │   44 │   25 │   22 │
+│ AVAXUSDT │   62 │   48 │   32 │   51 │   38 │   33 │   22 │
+│ LINKUSDT │   21 │   49 │   52 │   59 │   49 │   42 │   26 │
+│ DOTUSDT  │   73 │   40 │    5 │   40 │   49 │   39 │   28 │
+│ LTCUSDT  │   26 │   44 │   33 │   49 │   48 │   35 │   16 │
+│ ATOMUSDT │   55 │   50 │   24 │   38 │   42 │   19 │   10 │
+│ NEARUSDT │   89 │   53 │   38 │   57 │   51 │   39 │   38 │
+│ APTUSDT  │      │      │   13 │   37 │   51 │   24 │   17 │
+│ ARBUSDT  │      │      │      │   37 │   47 │   40 │   25 │
+│ OPUSDT   │      │      │   45 │   40 │   47 │   40 │   31 │
+│ SUIUSDT  │      │      │      │   36 │   36 │   31 │   16 │
+│ INJUSDT  │      │      │   61 │   29 │   45 │   35 │   15 │
+│ TIAUSDT  │      │      │      │   43 │   35 │   50 │   31 │
+│ FILUSDT  │   33 │   53 │   56 │   59 │   52 │   49 │   30 │
+└──────────┴──────┴──────┴──────┴──────┴──────┴──────┴──────┘
+
+Costs and what is not priced: the mirror-trade threshold in B charges the 5.4bps pair round trip once over a year of holding and nothing else. It does NOT price spot borrow (no history for it in this repo or on 
+data.binance.vision -- that is why the column is a threshold rather than a P&L), margin top-ups on the long perp, or venue counterparty risk (CONTRACT 26). A positive threshold in that column means 'worth pricing', 
+never 'an edge' -- the quantity it has to beat is the one thing here that has not been measured.

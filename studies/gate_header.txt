@@ -1,0 +1,77 @@
+"""Deployment gate: turn a cascade score into "park the capital" or "stand down".
+
+WHAT THIS IS, IN PLAIN TERMS
+----------------------------
+signal/cascade.py produces a score each bar. The score does not say buy or sell.
+The decision this strategy actually faces is ARM or STAND DOWN -- is it worth
+having money sitting on two venues with the latency apparatus live?
+
+Arming is expensive in a boring way. Capital is parked, it earns nothing, and it
+is exposed to the carry every day it waits. Nothing about that cost depends on
+whether a cascade ever arrives. The reason this is the binding problem and not a
+footnote is measured elsewhere in this repo: 94.7% of the six-month cross-venue
+gross profit came from one day. The strategy is not "arbitrage BTC across
+venues", it is "be funded on the handful of days a cascade happens", and the
+model's lift@1% = 28.3 is a claim about exactly that -- the events bunch into a
+thin slice of the calendar.
+
+So this module converts a score into a schedule and then asks ONE question:
+
+    HOW WIDE DOES ONE CAPTURED DISLOCATION HAVE TO BE TO PAY FOR THE DAYS YOU
+    SAT ARMED WAITING FOR IT?
+
+That is a breakeven, not a forecast. Note what is deliberately absent: there is
+no `capture_bps` input anywhere in this file. The width of a dislocation you
+will actually capture, net of the slippage you eat getting out, is the one number
+nobody can honestly estimate in advance -- CONTRACT.md invariant 16. The gate
+takes the two costs that ARE knowable, measures how much time the schedule is
+funded and how many episodes it catches, and divides. The answer is a bps
+hurdle you can compare against the dislocation widths measured in
+signal/dislocation.py and the fee floor in core/fees.py.
+
+FOUR FRICTIONS, BECAUSE THE NAIVE VERSION IS TOO KIND
+-----------------------------------------------------
+Reading lift@1% = 28.3 as "arm 1% of the time, catch 28% of the events, pay 1%
+of the carry" is wrong four times over, and each correction makes the number
+worse:
+
+  ARMING IS NOT INSTANT. Getting capital onto a venue is minutes at best.
+  `warmup_bars` delays the arm, so the gate pays for the warmup and can only
+  catch episodes that begin after capital has landed.
+
+  DISARMING IS NOT INSTANT EITHER, and a threshold crossed repeatedly would
+  otherwise flap. `min_dwell_bars` holds an arm for a minimum stretch and
+  `disarm_q` sits below `arm_q` so the schedule has hysteresis. Both push
+  funded time well above the naive duty cycle.
+
+  TIME IS NOT ROWS. `dropna` removes bars, so counting armed rows and
+  multiplying by five minutes overstates nothing and understates the gaps.
+  Carry is charged on elapsed time, each bar's contribution clipped to the
+  nominal bar length so a data gap cannot bill you for a week.
+
+  THE THRESHOLD IS NOT KNOWN IN ADVANCE. Choosing the quantile that would have
+  worked best is the hindsight this repo refuses everywhere else.
+  `walk_forward_gate` picks it from earlier folds only and reports the gap to
+  the hindsight-best choice instead of hiding it.
+
+WHERE THE HAND-ENTERED LEDGER GOES, AND WHY HERE AND NOT IN THE MODEL
+---------------------------------------------------------------------
+signal/levels.py tested the psychological-levels thesis four independent ways
+and it lost all four: round levels break CALMER than placebo levels shifted half
+a step, there is no continuation out to a week, the level block SUBTRACTS 0.0006
+of out-of-sample AUC, and the non-momentum coefficients carry the wrong sign. So
+the levels do not belong in the hazard model.
+
+They can still belong here, for a structural reason rather than a statistical
+one. A veto on arming can do exactly two things: cut carry (good) and lose
+episodes (bad). It never touches the score, so it has no way to manufacture a
+spurious edge -- the worst it can do is cost you events, which the gate counts.
+`HandVeto` therefore requires a visible hand level near price before an arm is
+allowed, and `GateRun` reports the trade as it is: carry saved against episodes
+lost. With an empty ledger it is the identity function and says so out loud.
+
+That is the only version of "input my discretion" this repo can offer without
+backtesting a memory, and it is the honest one: a veto's record accrues forward
+from the `as_of` stamps in config/levels.yaml and cannot be conjured from
+history.
+"""

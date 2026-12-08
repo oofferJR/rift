@@ -1,0 +1,10 @@
+  [10/71] 36s  rows=29,377
+  [20/71] 75s  rows=78,814
+  [30/71] 112s  rows=106,095
+  [40/71] 153s  rows=143,419
+  [50/71] 215s  rows=177,383
+  [60/71] 262s  rows=210,304
+  [70/71] 322s  rows=231,675
+
+236,017 fills over 78 episodes x 7 latencies x 2 tiers -> /private/tmp/claude-501/s/166282999828/scratchpad/lat_fills.parquet
+DONE in 331s

@@ -1,0 +1,54 @@
+                            1. Funding after a cascade, against the unconditional baseline (bps RECEIVED by a long perp)                             
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ state               ┃ events ┃ 8h funding ┃ 24h funding ┃ 72h funding ┃   95% CI (24h) ┃ % of events paid ┃ entry funding (ann) ┃ entry basis bps ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ all bars (baseline) │ 54,841 │      -0.99 │       -2.98 │       -8.91 │ -3.20 .. -2.76 │              12% │              +10.9% │            -1.7 │
+│ after a -3% hour    │    376 │      -1.53 │       -4.32 │      -14.06 │ -5.99 .. -2.61 │              26% │              +25.7% │            +0.1 │
+│ after a -5% hour    │     79 │      -1.99 │       -5.20 │      -15.16 │ -7.84 .. -2.68 │              25% │              +27.1% │            -3.3 │
+│ after a -7% hour    │     18 │      -1.51 │       -3.77 │      -14.10 │ -7.38 .. -0.39 │              17% │              +40.1% │           -17.4 │
+└─────────────────────┴────────┴────────────┴─────────────┴─────────────┴────────────────┴──────────────────┴─────────────────────┴─────────────────┘
+A long perp RECEIVES when funding is negative. Baseline funding is positive 86.2% of settlements (+2.98bps/day), so a long perp normally PAYS -- a positive number in this table is the abnormality 
+being hunted.
+
+           2. Basis path after a cascade: how long does the dislocation last?            
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┳━━━━━━┓
+┃ state               ┃ entry ┃  +5m ┃ +15m ┃  +30m ┃   +1h ┃  +2h ┃  +4h ┃  +8h ┃ +24h ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━╇━━━━━━┩
+│ all bars (baseline) │  -1.7 │ -1.7 │ -1.7 │  -1.7 │  -1.7 │ -1.7 │ -1.7 │ -1.7 │ -1.7 │
+│ after a -3% hour    │  +0.1 │ +0.5 │ +1.4 │  +0.3 │  -0.6 │ -0.1 │ +0.6 │ +0.5 │ +0.8 │
+│ after a -5% hour    │  -3.3 │ +1.1 │ -0.9 │  -0.8 │  -4.3 │ +0.5 │ +0.7 │ +1.0 │ +1.1 │
+│ after a -7% hour    │ -17.4 │ +0.9 │ -7.8 │ -19.9 │ -15.9 │ -1.1 │ +1.0 │ +0.7 │ -0.5 │
+└─────────────────────┴───────┴──────┴──────┴───────┴───────┴──────┴──────┴──────┴──────┘
+after a -3% hour: basis starts +1.8bps away from normal; half of that is gone within >24h.
+after a -5% hour: basis starts -1.6bps away from normal; half of that is gone within >24h.
+after a -7% hour: basis starts -15.7bps away from normal; half of that is gone within 5 min.
+                        3. Long perp / short spot, entered on the drop: funding + basis, net of four fills and spot borrow                         
+┏━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━┳━━━━━━━━┓
+┃ trigger ┃ hold ┃ events ┃ funding bps ┃ basis move bps ┃ gross bps ┃ fees bps ┃ borrow bps ┃ NET bps ┃           95% CI ┃ % up ┃ worst ┃ bps/yr ┃
+┡━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━╇━━━━━━━━┩
+│ -3%     │   8h │    374 │       -1.53 │          +0.38 │     -1.16 │     -5.4 │      -0.91 │   -7.47 │   -9.27 .. -5.66 │  10% │  -110 │   -446 │
+│ -3%     │  24h │    374 │       -4.32 │          +0.70 │     -3.65 │     -5.4 │      -2.74 │  -11.79 │  -14.20 .. -9.37 │   8% │  -121 │   -705 │
+│ -3%     │  72h │    370 │      -14.06 │          +0.56 │    -13.73 │     -5.4 │      -8.22 │  -27.35 │ -32.37 .. -22.61 │   5% │  -188 │ -1,617 │
+│ -5%     │   8h │     78 │       -1.99 │          +4.22 │     +2.21 │     -5.4 │      -0.91 │   -4.10 │  -10.25 .. +3.06 │  28% │   -85 │    -51 │
+│ -5%     │  24h │     78 │       -5.20 │          +4.39 │     -0.88 │     -5.4 │      -2.74 │   -9.02 │  -16.30 .. -1.20 │  18% │  -112 │   -112 │
+│ -5%     │  72h │     77 │      -15.16 │          +4.81 │    -10.74 │     -5.4 │      -8.22 │  -24.36 │ -35.32 .. -13.35 │  14% │  -184 │   -300 │
+│ -7%     │   8h │     17 │       -1.51 │         +18.76 │    +17.16 │     -5.4 │      -0.91 │  +10.85 │ -11.93 .. +38.11 │  44% │   -95 │    +29 │
+│ -7%     │  24h │     17 │       -3.77 │         +17.62 │    +13.63 │     -5.4 │      -2.74 │   +5.49 │ -18.12 .. +33.27 │  39% │  -112 │    +15 │
+│ -7%     │  72h │     17 │      -14.10 │         +19.42 │     +4.50 │     -5.4 │      -8.22 │   -9.12 │ -35.27 .. +20.79 │  22% │  -119 │    -25 │
+└─────────┴──────┴────────┴─────────────┴────────────────┴───────────┴──────────┴────────────┴─────────┴──────────────────┴──────┴───────┴────────┘
+Fees: 3.4bps perp round trip + 2.0bps spot round trip = 5.4bps for the pair, VIP taker. Borrow: 10% annualized on the short spot leg only. Delta-neutral, so the -495bps directional tail of the 
+outright reversal trade is absent BY CONSTRUCTION -- what remains is basis risk, which is what the 'worst' column shows.
+
+                        4. Independence from the outright reversal trade (same trigger, same events)                        
+┏━━━━━━━━━┳━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┓
+┃ trigger ┃ hold ┃ events ┃ funding trade bps ┃ reversal trade bps ┃ correlation ┃ n_eff of the pair ┃ verdict             ┃
+┡━━━━━━━━━╇━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━┩
+│ -3%     │   8h │    374 │              -7.5 │              +70.7 │      +0.172 │              1.71 │ largely independent │
+│ -3%     │  24h │    374 │             -11.8 │             +139.3 │      +0.157 │              1.73 │ largely independent │
+│ -5%     │   8h │     78 │              -4.1 │             +235.8 │      +0.127 │              1.78 │ largely independent │
+│ -5%     │  24h │     78 │              -9.0 │             +344.8 │      +0.143 │              1.75 │ largely independent │
+│ -7%     │   8h │     17 │             +10.9 │             +486.6 │      -0.041 │              2.09 │ largely independent │
+│ -7%     │  24h │     17 │              +5.5 │             +558.7 │      -0.243 │              2.64 │ largely independent │
+└─────────┴──────┴────────┴───────────────────┴────────────────────┴─────────────┴───────────────────┴─────────────────────┘
+n_eff = 2/(1+rho) is the number of independent bets the pair is worth. At rho=0 the two trades are genuinely additive; at rho=1 running both is double size on one idea. The reversal column is the 
+outright perp held to the SAME horizon as the funding trade, not the 1h hold of CONTRACT 33, so these two numbers are comparable to each other rather than to that invariant.

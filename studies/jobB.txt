@@ -1,0 +1,31 @@
+phase 1: pulling 263 days x 2 venues
+  [25/263] 70s  ok=25 skipped=0
+  [50/263] 159s  ok=50 skipped=0
+  [75/263] 207s  ok=75 skipped=0
+  [100/263] 233s  ok=100 skipped=0
+  [125/263] 268s  ok=125 skipped=0
+  [150/263] 301s  ok=150 skipped=0
+  [175/263] 334s  ok=175 skipped=0
+  [200/263] 367s  ok=200 skipped=0
+  [225/263] 427s  ok=225 skipped=0
+  [250/263] 496s  ok=250 skipped=0
+phase 1 done: 263 days pulled, 0 skipped  [522s]
+
+phase 2: 483 episodes over 339 days x 3 rungs
+  move-bar lag: median 60min  p25 60  p75 60  (at 2% it was 60 for every episode)
+  [25/339] 584s  rows=105
+  [50/339] 658s  rows=243
+  [75/339] 733s  rows=381
+  [100/339] 805s  rows=519
+  [125/339] 875s  rows=624
+  [150/339] 945s  rows=729
+  [175/339] 1,015s  rows=825
+  [200/339] 1,126s  rows=933
+  [225/339] 1,276s  rows=1,041
+  [250/339] 1,374s  rows=1,131
+  [275/339] 1,473s  rows=1,215
+  [300/339] 1,589s  rows=1,302
+  [325/339] 1,701s  rows=1,368
+
+1,413 episode-rungs, 471 episodes, 0 days unusable -> /private/tmp/claude-501/s/166282999828/scratchpad/jobB_episodes.csv
+DONE in 1,747s
