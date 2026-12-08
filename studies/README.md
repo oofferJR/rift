@@ -50,6 +50,30 @@ script was testing.
    whole history. `rate * 3 * 365` doubles it. This was a live bug in
    `data/panel.py`, now fixed with regression tests. (`alt1.py`, CONTRACT 43.)
 
+## The intermediate data is gone; the scripts that rebuild it are not
+
+These scripts wrote their fetched and derived data to a session scratch
+directory that no longer exists -- it was cleared when the project moved here.
+What survived is every script, every `.txt` output it produced, and the small
+`.csv` summaries. What did not survive is the intermediate parquet, notably
+`alt_funding.parquet` (130,091 funding settlements across 20 perps),
+`alt_basis.parquet` (997,320 hourly perp-vs-spot basis rows), `br_panel.parquet`
+(5-minute perp closes for 20 perps) and the Aave chain logs.
+
+None of it is lost in the sense that matters, because the fetches are public and
+keyless and the scripts that perform them are here:
+
+| rebuild | with | roughly |
+|---|---|---|
+| `alt_funding.parquet` | `alt1.py` | 1,660 small requests, a few minutes |
+| `alt_basis.parquet` | `alt3.py` (needs `br_panel.parquet` first) | 1,660 requests, ~100MB |
+| `br_panel.parquet` | `br_fetch.py` | 1,660 requests, ~115MB |
+| Aave chain logs | `chains.py`, then `aave_an.py` | thousands of RPC calls, slowest of the set |
+
+Each caches per symbol-month and skips what it already has, so an interrupted
+run resumes rather than restarting. The `store/` cache in the repo root is a
+separate thing -- that is the library's own panel cache and it was kept.
+
 ## Reproducing
 
 Scripts expect `PYTHONPATH` at the repo root and the project venv:
