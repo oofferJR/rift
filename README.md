@@ -2461,4 +2461,4 @@ sharpening got found. That is an argument for examining the corpses.
 
 ## Paper
 
-A short write-up of the six-month study: [paper/cross-exchange-bitcoin-arbitrage.pdf](paper/cross-exchange-bitcoin-arbitrage.pdf)
+The full paper on the six-month study, with methods, results, limitations and references: [paper/cross-exchange-bitcoin-arbitrage.pdf](paper/cross-exchange-bitcoin-arbitrage.pdf)
