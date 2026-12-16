@@ -2458,3 +2458,7 @@ where a rule was *improved* rather than just measured: the persistence gate foun
 why the dead era's firings failed. Measuring a drained edge carefully is how the
 sharpening got found. That is an argument for examining the corpses.
 
+
+## Paper
+
+A short write-up of the six-month study: [paper/cross-exchange-bitcoin-arbitrage.pdf](paper/cross-exchange-bitcoin-arbitrage.pdf)
